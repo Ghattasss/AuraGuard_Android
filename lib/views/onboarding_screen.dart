@@ -264,51 +264,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                           return;
                         }
                         final navigator = Navigator.of(context);
-                        final include = await showDialog<bool>(
-                          context: context,
-                          builder: (ctx) {
-                            return AlertDialog(
-                              title: Text('تضمين تطبيقات النظام؟', style: GoogleFonts.cairo()),
-                              content: Text('هل تريد تضمين تطبيقات النظام في الفحص؟', style: GoogleFonts.cairo(fontSize: 14)),
-                              actionsPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                              actions: [
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: ElevatedButton(
-                                        onPressed: () => Navigator.pop(ctx, true),
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: Theme.of(context).colorScheme.primary,
-                                          foregroundColor: Colors.white,
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                        ),
-                                        child: Text('نعم', style: GoogleFonts.cairo()),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      child: ElevatedButton(
-                                        onPressed: () => Navigator.pop(ctx, false),
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: Theme.of(context).colorScheme.primary,
-                                          foregroundColor: Colors.white,
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                        ),
-                                        child: Text('لا', style: GoogleFonts.cairo()),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            );
-                          },
-                        );
-                        final choice = include ?? false;
+                        // Always include system apps - no choice dialog needed
                         if (!mounted) return;
-                        // Navigate to loading with selected filter
+                        // Navigate to loading with system apps always included
                         if (mounted) {
                           navigator.push(
-                            MaterialPageRoute(builder: (_) => LoadingScreen(includeSystemApps: choice)),
+                            MaterialPageRoute(builder: (_) => LoadingScreen(includeSystemApps: true)),
                           );
                         }
                       },

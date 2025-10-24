@@ -38,22 +38,28 @@ class _InitialScreenState extends State<InitialScreen> {
         final results = await StorageService.loadScanResults();
         debugPrint('InitialScreen: Loaded results: ${results?.length ?? 0} items');
         
-        if (results != null && results.isNotEmpty) {
-          debugPrint('InitialScreen: Setting saved results and stopping loading');
+        // Check if saved data includes system apps using the storage service method
+        final hasSystemApps = await StorageService.hasSystemAppsInData();
+        debugPrint('InitialScreen: Saved data has system apps: $hasSystemApps');
+        
+        if (results != null && results.isNotEmpty && hasSystemApps) {
+          debugPrint('InitialScreen: Setting saved results with system apps and stopping loading');
           setState(() {
             _savedResults = results;
             _isLoading = false;
           });
           return;
         } else {
-          debugPrint('InitialScreen: Results are null or empty');
+          debugPrint('InitialScreen: Results are null, empty, or missing system apps - clearing old data and performing fresh scan');
+          // Clear old data that doesn't include system apps
+          await StorageService.clearScanData();
         }
       } else {
         debugPrint('InitialScreen: No saved data found');
       }
       
-      // No saved data, show splash screen
-      debugPrint('InitialScreen: No saved data, showing splash screen');
+      // No saved data or missing system apps, show splash screen for fresh scan
+      debugPrint('InitialScreen: No valid saved data, showing splash screen for fresh scan');
       setState(() {
         _isLoading = false;
       });

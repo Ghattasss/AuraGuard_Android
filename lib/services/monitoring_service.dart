@@ -71,8 +71,8 @@ class MonitoringService {
       // إضافة تأخير صغير لمنع الاستدعاءات المتتالية السريعة
       await Future.delayed(const Duration(milliseconds: 500));
       
-      // الحصول على نتائج الفحص الحالية - فحص تطبيقات المستخدم فقط لتقليل الحمل
-      final currentResults = await PermissionScanner.scanInstalledApps(includeSystemApps: false);
+      // الحصول على نتائج الفحص الحالية - فحص جميع التطبيقات بما في ذلك تطبيقات النظام
+      final currentResults = await PermissionScanner.scanInstalledApps(includeSystemApps: true);
       
       if (_lastScanResults.isEmpty) {
         // التشغيل الأول - فقط حفظ النتائج

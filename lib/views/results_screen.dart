@@ -762,55 +762,8 @@ class _ResultsScreenState extends State<ResultsScreen> with SingleTickerProvider
   Widget _buildNewScanButton() {
     return FloatingActionButton.extended(
       onPressed: () async {
-        // عرض حوار لتضمين تطبيقات النظام (نفس منطق شاشة التعريف)
-        final bool? include = await showDialog<bool>(
-          context: context,
-          builder: (BuildContext dialogContext) {
-            return Directionality(
-              textDirection: TextDirection.rtl, // اتجاه النص من اليمين لليسار
-              child: AlertDialog(
-                title: Text('تضمين تطبيقات النظام؟', style: GoogleFonts.cairo()),
-                content: Text('هل تريد تضمين تطبيقات النظام في الفحص؟', style: GoogleFonts.cairo()),
-                actions: <Widget>[
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () {
-                            Navigator.of(dialogContext).pop(true); // نعم
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF00A651),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                          ),
-                          child: Text('نعم', style: GoogleFonts.cairo()),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () {
-                            Navigator.of(dialogContext).pop(false); // لا
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF00A651),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                          ),
-                          child: Text('لا', style: GoogleFonts.cairo()),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-
+        // Always include system apps - no choice dialog needed
         if (!mounted) return;
-        final choice = include ?? false; // الاختيار الافتراضي: لا
         
         // مسح بيانات الفحص القديمة قبل بدء فحص جديد
         try {
@@ -819,12 +772,12 @@ class _ResultsScreenState extends State<ResultsScreen> with SingleTickerProvider
           debugPrint('Error clearing old scan data: $e');
         }
         
-        // الانتقال إلى شاشة التحميل مع الفلتر المحدد
+        // الانتقال إلى شاشة التحميل مع تضمين تطبيقات النظام دائماً
         if (mounted) {
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-              builder: (_) => LoadingScreen(includeSystemApps: choice),
+              builder: (_) => LoadingScreen(includeSystemApps: true),
             ),
           );
         }

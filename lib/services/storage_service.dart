@@ -139,6 +139,25 @@ class StorageService {
     }
   }
 
+  // دالة التحقق من وجود تطبيقات النظام في البيانات المحفوظة
+  static Future<bool> hasSystemAppsInData() async {
+    try {
+      debugPrint('StorageService: Checking if saved data includes system apps');
+      final results = await loadScanResults();
+      if (results == null || results.isEmpty) {
+        debugPrint('StorageService: No saved data found');
+        return false;
+      }
+      
+      final hasSystemApps = results.any((app) => app.isSystemApp);
+      debugPrint('StorageService: Saved data has system apps: $hasSystemApps');
+      return hasSystemApps;
+    } catch (e) {
+      debugPrint('StorageService: Error checking for system apps: $e');
+      return false;
+    }
+  }
+
   // دالة مسح بيانات الفحص المحفوظة
   static Future<void> clearScanData() async {
     try {
