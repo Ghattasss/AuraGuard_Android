@@ -1,0 +1,71 @@
+<!-- ملف التكوين الرئيسي للتطبيق - يحدد الأذونات والمكونات -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- أذونات فحص التطبيقات المثبتة والاستعلام عن الحزم -->
+    <!-- إذن الاستعلام عن جميع الحزم -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- إذن الحصول على المهام -->
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <!-- إذن إحصائيات استخدام الحزم -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <!-- إذن قراءة التخزين الخارجي -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    
+    <!-- أذونات الإشعارات لأندرويد 13+ -->
+    <!-- إذن إرسال الإشعارات -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    
+    <!-- إذن قفل الاستيقاظ للمراقبة في الخلفية -->
+    <!-- إذن منع الجهاز من النوم -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- إذن اكتمال التمهيد للبدء التلقائي -->
+    <!-- إذن استقبال إشارة اكتمال التمهيد -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- تعريف التطبيق الرئيسي -->
+    <application
+        android:label="AuraGuard"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true">
+        <!-- النشاط الرئيسي للتطبيق -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- تحديد سمة أندرويد لتطبيقها على هذا النشاط بمجرد بدء عملية أندرويد.
+                 هذه السمة مرئية للمستخدم أثناء تهيئة واجهة Flutter. بعد ذلك، تستمر هذه السمة
+                 في تحديد خلفية النافذة خلف واجهة Flutter. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <!-- مرشح النوايا - يحدد كيفية بدء النشاط -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- لا تحذف البيانات الوصفية أدناه.
+             تُستخدم هذه من قبل أداة Flutter لإنشاء GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- مطلوب للاستعلام عن الأنشطة التي يمكنها معالجة النص، انظر:
+         https://developer.android.com/training/package-visibility و
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         على وجه الخصوص، يُستخدم هذا من قبل محرك Flutter في io.flutter.plugin.text.ProcessTextPlugin. -->
+    <!-- استعلامات الحزم - يحدد الأنشطة التي يمكن للتطبيق الاستعلام عنها -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>
